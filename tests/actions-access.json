@@ -1,0 +1,20 @@
+{
+  "repo": "killbus/rulego-elasticsearch",
+  "source": {
+    "type": "ci-artifact",
+    "workflow_id": 398836118,
+    "workflow_path": ".github/workflows/ci.yml",
+    "run_id": 40626682700,
+    "run_attempt": 1,
+    "commit": "dfb988bdf71c008f3873c5918808274bf9cf15f9",
+    "artifacts": {
+      "amd64": {
+        "id": 12789174890,
+        "name": "plugin-linux-amd64",
+        "digest": "sha256:8d2c9fa2486923f976e889e1afa6cc661ac95afdd666feaa155cbbfdf4a12764",
+        "expires_at": "2027-01-26T03:26:19Z",
+        "sha256": "2547a4f71aa47b2b6e559cf56575fe0a9327a40526dc05245f55081c4139ab51"
+      }
+    }
+  }
+}
