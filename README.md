@@ -44,52 +44,87 @@ set's evidence where the set, not a member, is the subject.
 
 ## Manifest
 
-`manifest.json` at the repository root, schema `fleet-manifest/v1`. There is
-exactly one manifest: it describes the **current composition**. The
-composition changes (a member joins, a member moves versions, the runtime
-image moves) by editing that one file; its history is the git history of this
-repository, and re-verifying an earlier composition is a checkout of an
-earlier commit of this repository - same model as a lock file, and the same
-shape as the ecosystem's own per-repo `plugin-abi-release.json`.
+`manifest.json` identifies the current composition; its history identifies earlier
+sets. Member binary names contain an `{arch}` placeholder and every advertised
+architecture has its own immutable coordinates.
 
-- `abi`: `abi_id` + `lock_digest`. Every member's published sidecar must
-  carry exactly these values; this is the contract boundary of the set.
-- `runtime`: `image` (digest-pinned `-plugin` runtime) + `rulegoRelease`
-  (the `io.rulego.server.release` label the image must carry).
-- `sdk`: digest-pinned build image, consumed only by `source: "build"`
-  members.
-- `members[]`: one entry per member with `repo`, `artifact` (with an
-  `{arch}` placeholder), and a `source`:
-  - `release`: `tag` + per-arch `sha256` of the published `.so`. The run
-    downloads and verifies against those values; a mismatch is a run failure.
-  - `build`: `commit` (must be reachable on the member's origin) + `path`
-    (where the Go module root sits in that repository, `.` for root). The run
-    checks out the commit and builds with the pinned SDK. This is a
-    *transient* state: it exists only while the pinned member's release does
-    not, and the run marks every built member as such in its summary. The
-    migration to `release` is the manifest edit that retires the last one.
-- `shared_packages[]`: module paths embedded by two or more members; for
-  each, the `dep` line of `go version -m` must be byte-identical across all
-  members that carry it.
-- `expected`: `nodes[]` + `outProcessors[]` - the registration readback.
+`fleet-manifest/v1` retains the legacy contract: `abi.abi_id` and
+`abi.lock_digest` match the old sidecars; `runtime.image` and
+`runtime.rulegoRelease` name the host; `sdk` is digest pinned; `expected`
+declares one complete registry. Existing release and build inputs retain their
+meaning. V1 does not establish the newer embedded-manifest/host-variant proof.
+
+`fleet-manifest/v2` adds the current host publication contract:
+
+- `host_release` is the relative path to the unchanged host-owned publication
+  record. Its ABI ID, lock provenance digest and `abi_manifest_digest` must
+  agree with `abi`, and its SDK pin must equal `sdk`.
+- `runtime.host` selects `all-plugin`. `runtime.image` must equal that variant
+  in the record's runtime map. A member smoke's different runtime variant is
+  permitted by the shared ABI; it does not replace this composition runtime.
+- Binary sidecars match `abi_id`, `abi_manifest_digest`, platform and their
+  actual binary SHA256. The whole-lock digest is release provenance, distinct
+  from the digest of the ABI identity document embedded in SDK/runtime images.
+- `compositions[]` contains unique `name`, `members` (repository selectors) and
+  `expected` (`nodes` and `outProcessors`) fields. At least one entry includes
+  the full family. Other entries prove exact subsets in separate processes;
+  registry names declared only by other sets must be absent from that subset.
+
+Member `source.type` selects exactly one acquisition method:
+
+| Source | Required identity | Meaning |
+| --- | --- | --- |
+| `release` | `tag`, `sha256.amd64`, `sha256.arm64` | Published binary plus checksum and ABI sidecar; bytes must match the manifest. |
+| `build` | Forty-character `commit`, module `path` (default `.`) | Transient source-build composition evidence using the pinned SDK; explicitly marked as built in the receipt. |
+| `ci-artifact` (v2) | `workflow_id`, `workflow_path`, `run_id`, `run_attempt`, `commit`, architecture-specific `artifacts` | Exact bytes of an existing successful CI attempt, without rebuilding. |
+
+Each `ci-artifact` entry in `source.artifacts.amd64` and `.arm64` contains:
+
+| Field | Identifies |
+| --- | --- |
+| `id` | Numeric Actions artifact ID |
+| `name` | `plugin-linux-<arch>` |
+| `digest` | `sha256:<hex>` of the downloaded ZIP archive |
+| `expires_at` | Exact timezone-qualified expiry returned by GitHub |
+| `sha256` | SHA256 of the selected `.so`, distinct from the archive digest |
+
+The verifier reads the current run, specified attempt, workflow, run artifact
+listing and artifact details. Repository, head repository, commit, workflow,
+success, attempt, unique artifact and live expiry must all match. It repeats
+the metadata check after download and after composition verification. A rerun,
+expired archive, access denial or mismatch fails; it never selects a substitute
+release or builds a candidate. Publication remains external to this repository;
+the receipt identifies the precise checked bytes, not a lock on future reruns.
+
+`shared_packages` declares modules whose complete dependency identity (version
+and module hash) must agree across selected members. Current-schema assertions
+require the module in at least two members of each named composition.
 
 ## Verification
 
-One job, one architecture at a time (matrix: amd64, arm64):
+`python3 scripts/fleet.py validate` checks manifest/host-record consistency.
+`python3 -m unittest discover -s tests -p 'test_*.py'` exercises acquisition
+failures, identity mismatches, archive handling and registry boundaries without
+network or Docker. Native verification runs as
+`python3 scripts/fleet.py verify --arch <amd64|arm64> --output <receipt.json>`.
 
-1. **Acquire** - per member, per source kind; `release` verifies the
-   published `.sha256` and sidecar; `build` verifies the freshly built
-   sidecar's own fields (platform, its own bytes).
-2. **Pin the runtime** - pull by digest; assert the `rulegoRelease` label.
-3. **Load** - install all members' `.so` into the runtime's data directory
-   and start it; wait for `/api/v1/components`.
-4. **Read back** - `expected` assertion on the component registry; startup
-   log free of package-identity / plugin-load errors.
-5. **Identity** - `go version -m` on every loaded member; shared-package
-   lines equal across members.
+The native jobs acquire the declared member bytes, resolve the pinned runtime
+index to one platform child and load each named set in its own process. V2
+checks the runtime host, tags, image variant, ABI, recipe, release and platform
+labels, plus the digest and contents of its actual embedded ABI identity
+document. It then reads the component registry, inspects startup for plugin
+errors and compares shared module identities using the pinned SDK. Receipts
+record the index and child coordinates, member hashes/source identities and
+each composition result. Raw startup logs and generated secrets are not retained.
 
-Steps 3-5 run the proposition. Steps 1-2 make its inputs what the manifest
-says they are.
+The Actions access workflow is a separate, bounded capability probe. It runs
+on same-repository pull requests affecting the probe, or by workflow dispatch
+with a repository-local fixture path. It uses only the job's `github.token`
+with `actions: read` and `contents: read`; success proves metadata and archive
+download access for that fixture, not a migration composition. The frozen
+fixture is perishable and an expired fixture fails visibly. Foreign pull
+requests run the deterministic contract tests; skipped native jobs are not
+composition acceptance.
 
 ## Provenance
 

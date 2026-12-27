@@ -1,0 +1,38 @@
+name: Actions artifact access
+
+on:
+  workflow_dispatch:
+    inputs:
+      fixture:
+        description: Repository path of an immutable Actions access fixture
+        default: tests/actions-access.json
+        required: true
+  pull_request:
+    paths:
+      - .github/workflows/artifact-access.yml
+      - scripts/artifacts.py
+      - scripts/fleet.py
+      - tests/actions-access.json
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: artifact-access-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  access:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Read and download exact cross-repository Actions artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FIXTURE: ${{ inputs.fixture || 'tests/actions-access.json' }}
+        run: python3 scripts/fleet.py probe --manifest "$FIXTURE" --arch amd64
