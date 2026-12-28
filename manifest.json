@@ -1,48 +1,127 @@
 {
-  "schema": "fleet-manifest/v1",
+  "schema": "fleet-manifest/v2",
+  "host_release": "plugin-abi-release.json",
   "abi": {
-    "abi_id": "abi-3e0c9d46dddaf6235cfe609d543222f07f8e1abf3374f0669bf703df85063885",
-    "lock_digest": "sha256:e19c9657ede2e9da86aae38c2ab972d32ff22aa2f2c8f1aa327714967baf8f80"
+    "abi_id": "abi-23e7659184e3d19d026ec7398ec59c3a70d4beac97296343d8de6c2e1f85741e",
+    "lock_digest": "sha256:c1d500d35e9235bb888a261a8b3b0688bcfcc68e197b9b9d930bd97c0609a255",
+    "abi_manifest_digest": "sha256:f3c80eacccb7cbe27a21033d915412a7500b509a804f5985ec8c6817fd70e8d5"
   },
   "runtime": {
-    "image": "ghcr.io/killbus/rulego-server@sha256:53719b71a4890a39086a921c557ab2c0386de57a5450cceaad5d7fc7564f0419",
-    "rulegoRelease": "v1.0.0"
+    "image": "ghcr.io/killbus/rulego-server@sha256:8a53a758a2ae30d56d679f843c5ec45daee79bfc65d7507a96587f93d451e046",
+    "rulegoRelease": "v1.1.0",
+    "host": "all-plugin"
   },
-  "sdk": "ghcr.io/killbus/rulego-plugin-sdk@sha256:c5fadb574a1171854eead3a9f94484e1470aba5496d51c2751a6313d7f2b8d01",
+  "sdk": "ghcr.io/killbus/rulego-plugin-sdk@sha256:66c1922b29194a9596af8156a50e1cc6b9bef5a8a83f796350277169d22e1fcf",
   "members": [
     {
       "repo": "killbus/rulego-resource-origin",
-      "artifact": "resource-origin-rulego-v0.2.0-linux-{arch}.so",
+      "artifact": "resource-origin-rulego-v0.2.3-linux-{arch}.so",
       "source": {
-        "type": "release",
-        "tag": "v0.2.0",
-        "sha256": {
-          "amd64": "f6532aedba58205269b4ec7e5b5fc49ffe60c19b80770e0b63172d79d3392367",
-          "arm64": "19ab29f1a7338c8b4506bf807ffd64ddc4551db08af35da7b950050c56857ea1"
+        "type": "ci-artifact",
+        "commit": "7751e47c05aafe084690eae8b42dbd75449cfc28",
+        "run_id": 52211917684,
+        "run_attempt": 1,
+        "workflow_id": 344027300,
+        "workflow_path": ".github/workflows/ci.yml",
+        "artifacts": {
+          "amd64": {
+            "id": 18016971086,
+            "name": "plugin-linux-amd64",
+            "digest": "sha256:4c38c237a76c555e830e96c59a4c991a74608e0d3e7f4cc8065d96d7f6d1fa2b",
+            "expires_at": "2027-03-28T02:46:17Z",
+            "sha256": "20ab1a9de412b4766d95a65211128e96b0d4559dfd5f218da1eae36338c17968"
+          },
+          "arm64": {
+            "id": 18016976637,
+            "name": "plugin-linux-arm64",
+            "digest": "sha256:48610b036557f2b36f1d18912e7cd2faf86b49fcfbdc0cf1b8cf8bc30f8b0132",
+            "expires_at": "2027-03-28T02:46:17Z",
+            "sha256": "c8f79495574dea8d8f7a44523a75ae2c120edb2eff1c1dce658a9537170e9ae9"
+          }
         }
       }
     },
     {
       "repo": "killbus/rulego-indexed-media",
-      "artifact": "indexed-media-rulego-v0.3.1-linux-{arch}.so",
+      "artifact": "indexed-media-rulego-v0.3.3-linux-{arch}.so",
       "source": {
-        "type": "release",
-        "tag": "v0.3.1",
-        "sha256": {
-          "amd64": "0e9bf6304f106c79ca6a96881a5dc36bbdbef14dedd9310834c48a512081e858",
-          "arm64": "02c563190f81b5f042fcf17748effcfc89c26bb1e83bb9930add8aa65d8da708"
+        "type": "ci-artifact",
+        "commit": "c712bfc8062e3ca5e414589febc113256587ff34",
+        "run_id": 52213475494,
+        "run_attempt": 1,
+        "workflow_id": 344638708,
+        "workflow_path": ".github/workflows/ci.yml",
+        "artifacts": {
+          "amd64": {
+            "id": 18016024273,
+            "name": "plugin-linux-amd64",
+            "digest": "sha256:a36d7bafa3c4124f97685aca77cdabbf70fb31d3fc8d2ef40387f9adc0774d3a",
+            "expires_at": "2027-03-28T02:59:33Z",
+            "sha256": "bc3236a18edfaf3ffebbb1ce9b25eea353ddf2105c65ce3bc02b893990f75015"
+          },
+          "arm64": {
+            "id": 18016348937,
+            "name": "plugin-linux-arm64",
+            "digest": "sha256:6a944b93e72c00a1a3fedda378a2f7b2fb9d055f6ca8b13c582ccd6fb9a9ad5b",
+            "expires_at": "2027-03-28T02:59:33Z",
+            "sha256": "39e9980be3833d7f8db1af9719c27110df0d9f570ce09da8f902b1007162abaf"
+          }
         }
       }
     },
     {
       "repo": "killbus/rulego-ffmpeg-over-ip",
-      "artifact": "ffmpeg-over-ip-rulego-v0.5.2-linux-{arch}.so",
+      "artifact": "ffmpeg-over-ip-rulego-v0.5.3-linux-{arch}.so",
       "source": {
-        "type": "release",
-        "tag": "v0.5.2",
-        "sha256": {
-          "amd64": "bba08421164d24b18bb7d0464ae40067e155aee11ad391f9da7fc6ce81f60fb1",
-          "arm64": "ca9bbe9c151b3f08acc624f9e3012095c98c9341f94baf323deecc83e4c0f926"
+        "type": "ci-artifact",
+        "commit": "8e7c5d323d1f02a5667b01ff2bd218b6c2b8c879",
+        "run_id": 52211934054,
+        "run_attempt": 1,
+        "workflow_id": 341388322,
+        "workflow_path": ".github/workflows/ci.yml",
+        "artifacts": {
+          "amd64": {
+            "id": 18015859674,
+            "name": "plugin-linux-amd64",
+            "digest": "sha256:356a5db013b6163c39b826b5d8807c00bd69e03c59e6a71e750cd473ac5f6a7f",
+            "expires_at": "2027-03-28T02:46:26Z",
+            "sha256": "56b89a7bde1d3d2435bd2e73729b1e6d51afafe1ffc2cfcb164da3b8fb8f172c"
+          },
+          "arm64": {
+            "id": 18015658708,
+            "name": "plugin-linux-arm64",
+            "digest": "sha256:7058b6c9bfa64a68ab915e52be3aa0a7962a02471678d39f97a8ade41880719a",
+            "expires_at": "2027-03-28T02:46:26Z",
+            "sha256": "e5db8895eea4f5bbf4b8ef98d7e1860c37392295d542c5d265b22ef87638e581"
+          }
+        }
+      }
+    },
+    {
+      "repo": "killbus/rulego-elasticsearch",
+      "artifact": "elasticsearch-rulego-v0.1.1-linux-{arch}.so",
+      "source": {
+        "type": "ci-artifact",
+        "commit": "84301d7eeda823cbe85079f7d0d70751f49597be",
+        "run_id": 52212009729,
+        "run_attempt": 1,
+        "workflow_id": 398836118,
+        "workflow_path": ".github/workflows/ci.yml",
+        "artifacts": {
+          "amd64": {
+            "id": 18016822155,
+            "name": "plugin-linux-amd64",
+            "digest": "sha256:620c23ab85daa568b0a0319da2efaca17fee118c66f1d4cb7093d0ba196b124e",
+            "expires_at": "2027-03-28T02:47:04Z",
+            "sha256": "15c1e234e107df265fed1adc4a3989b2b9664228f423f8863a3db6098094fe27"
+          },
+          "arm64": {
+            "id": 18016073230,
+            "name": "plugin-linux-arm64",
+            "digest": "sha256:eda12f81569bd3b666e2544b39285c6c962b51f1eabde9bd6f32fa2ea6a47db7",
+            "expires_at": "2027-03-28T02:47:04Z",
+            "sha256": "8fac8feb6dc7e59bd6b9f7a6dc801ac193ab9ee36054a96fecc2c0338a3a3103"
+          }
         }
       }
     }
@@ -50,16 +129,48 @@
   "shared_packages": [
     "github.com/killbus/rulego-ffmpeg-over-ip"
   ],
-  "expected": {
-    "nodes": [
-      "resourceOrigin",
-      "indexedMedia",
-      "ffmpegOverIp",
-      "ffmpegOverIpProducer"
-    ],
-    "outProcessors": [
-      "resourceOriginResponse",
-      "ffmpegOverIpResponse"
-    ]
-  }
+  "compositions": [
+    {
+      "name": "family",
+      "members": [
+        "killbus/rulego-resource-origin",
+        "killbus/rulego-indexed-media",
+        "killbus/rulego-ffmpeg-over-ip",
+        "killbus/rulego-elasticsearch"
+      ],
+      "expected": {
+        "nodes": [
+          "resourceOrigin",
+          "indexedMedia",
+          "ffmpegOverIp",
+          "ffmpegOverIpProducer",
+          "elasticsearchWrite"
+        ],
+        "outProcessors": [
+          "resourceOriginResponse",
+          "ffmpegOverIpResponse"
+        ]
+      }
+    },
+    {
+      "name": "existing-production-set",
+      "members": [
+        "killbus/rulego-resource-origin",
+        "killbus/rulego-indexed-media",
+        "killbus/rulego-ffmpeg-over-ip"
+      ],
+      "expected": {
+        "nodes": [
+          "resourceOrigin",
+          "indexedMedia",
+          "ffmpegOverIp",
+          "ffmpegOverIpProducer"
+        ],
+        "outProcessors": [
+          "resourceOriginResponse",
+          "ffmpegOverIpResponse"
+        ]
+      }
+    }
+  ]
 }
