@@ -2,11 +2,20 @@ name: Fleet verification
 
 on:
   workflow_dispatch:
+    inputs:
+      manifest:
+        description: Fleet manifest path
+        required: false
+        default: manifest.json
+        type: string
   pull_request:
 
 permissions:
   contents: read
   actions: read
+
+env:
+  FLEET_MANIFEST: ${{ inputs.manifest || 'manifest.json' }}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -21,7 +30,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -p 'test_*.py' -v
-      - run: python3 scripts/fleet.py validate
+      - run: python3 scripts/fleet.py validate --manifest "$FLEET_MANIFEST"
   verify:
     needs: contract
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
@@ -42,7 +51,7 @@ jobs:
       - name: Acquire exact bytes and verify declared compositions
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/fleet.py verify --arch '${{ matrix.arch }}' --output 'evidence-${{ matrix.arch }}.json'
+        run: python3 scripts/fleet.py verify --manifest "$FLEET_MANIFEST" --arch '${{ matrix.arch }}' --output 'evidence-${{ matrix.arch }}.json'
       - name: Record sanitized evidence
         run: |
           {

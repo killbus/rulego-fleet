@@ -1,0 +1,126 @@
+{
+  "schema": "fleet-manifest/v2",
+  "host_release": "plugin-abi-release.json",
+  "abi": {
+    "abi_id": "abi-3edad177caf9d1d5d2b6f929c370be135db61f6348e0beca6fe0f80799157755",
+    "lock_digest": "sha256:628e46f3f50cb0b006f3701df0e73884988bc8b5e73f9b4177ba5b60ffeeb027",
+    "abi_manifest_digest": "sha256:d1fbe3a5e6b04c5fe8de1879e1e4968040d10ef3277c70825862c4b3393fa8f8"
+  },
+  "runtime": {
+    "image": "ghcr.io/killbus/rulego-server@sha256:14dc3f4147a245ad575ad97714fc566379e8d835b3272597de846a8b4394a41d",
+    "rulegoRelease": "v1.1.1",
+    "host": "all-plugin"
+  },
+  "sdk": "ghcr.io/killbus/rulego-plugin-sdk@sha256:2e39b5705b72acb002c8932f5e42e4669378edbf8126aacc2aa82c30147e0b37",
+  "members": [
+    {
+      "repo": "killbus/rulego-resource-origin",
+      "artifact": "resource-origin-rulego-v0.2.4-linux-{arch}.so",
+      "source": {
+        "type": "ci-artifact",
+        "commit": "1f021c7da5e72c496cbc92372bbc0f1f5458ab5e",
+        "run_id": 53304163856,
+        "run_attempt": 1,
+        "workflow_id": 344027300,
+        "workflow_path": ".github/workflows/ci.yml",
+        "artifacts": {
+          "amd64": {
+            "id": 18467558348,
+            "name": "plugin-linux-amd64",
+            "digest": "sha256:2cf869699cbbe2d4c9c79d9b5363e3072efadc5ebaef67ee47228069d2c25587",
+            "sha256": "bb8c83331d4eaa0a3748698738736f013e88397f5516cdd26fc2f2ce13bff92c",
+            "expires_at": "2027-04-02T13:30:51Z"
+          },
+          "arm64": {
+            "id": 18467428794,
+            "name": "plugin-linux-arm64",
+            "digest": "sha256:0e7a401eed11c8394fd1e59272d7cbcaa89b5f18b5a9103b2e67c3396d84c201",
+            "sha256": "cda06ff795134574dda9554ed06540889e26654d8979a3d65d7acf168683c441",
+            "expires_at": "2027-04-02T13:30:51Z"
+          }
+        }
+      }
+    },
+    {
+      "repo": "killbus/rulego-indexed-media",
+      "artifact": "indexed-media-rulego-v0.3.4-linux-{arch}.so",
+      "source": {
+        "type": "ci-artifact",
+        "commit": "d5f12ba8433701785e34f1630290769477038f91",
+        "run_id": 53303974557,
+        "run_attempt": 1,
+        "workflow_id": 344638708,
+        "workflow_path": ".github/workflows/ci.yml",
+        "artifacts": {
+          "amd64": {
+            "id": 18468412306,
+            "name": "plugin-linux-amd64",
+            "digest": "sha256:3cbc7cb397ae4a4fdbd1e5e11958196d158f8221aaab370965d1ddf568992b79",
+            "sha256": "5a7811a3d8efe3a92b2f6b43f647a17300ff7132c52ff980304af39d5a1f3a90",
+            "expires_at": "2027-04-02T13:29:13Z"
+          },
+          "arm64": {
+            "id": 18467384550,
+            "name": "plugin-linux-arm64",
+            "digest": "sha256:481a582883f9e692c893d700a4101b2ffeb93e0dce9af5e3ab8d12844ea8e1a4",
+            "sha256": "32968ca72abc1d89a73ca329fda9fa696893246866d77f700e1786c1c7d4f011",
+            "expires_at": "2027-04-02T13:29:13Z"
+          }
+        }
+      }
+    },
+    {
+      "repo": "killbus/rulego-ffmpeg-over-ip",
+      "artifact": "ffmpeg-over-ip-rulego-v0.5.4-linux-{arch}.so",
+      "source": {
+        "type": "ci-artifact",
+        "commit": "9172b02a9d2810f01943fd7dfb918c2f3669fb08",
+        "run_id": 53304428307,
+        "run_attempt": 1,
+        "workflow_id": 341388322,
+        "workflow_path": ".github/workflows/ci.yml",
+        "artifacts": {
+          "amd64": {
+            "id": 18467389801,
+            "name": "plugin-linux-amd64",
+            "digest": "sha256:754076db9288f98792d4de25bcdbf20b60636aa009b67e473125e7587852612a",
+            "sha256": "96dff58943706bb83e89a04a94dd189b0ec8c597614c6322ec43854508598bee",
+            "expires_at": "2027-04-02T13:33:10Z"
+          },
+          "arm64": {
+            "id": 18468138388,
+            "name": "plugin-linux-arm64",
+            "digest": "sha256:6bde8156293c52db2c51f5f6dc3f06583b64b1ba29ac014d03b9762fd548175b",
+            "sha256": "24bb847e3e6cc7f7b36bb856d424d92ea1fb6700e4015c31b095ff1d41c4eafe",
+            "expires_at": "2027-04-02T13:33:10Z"
+          }
+        }
+      }
+    }
+  ],
+  "shared_packages": [
+    "github.com/killbus/rulego-ffmpeg-over-ip"
+  ],
+  "compositions": [
+    {
+      "name": "media-runtime",
+      "members": [
+        "killbus/rulego-resource-origin",
+        "killbus/rulego-indexed-media",
+        "killbus/rulego-ffmpeg-over-ip"
+      ],
+      "expected": {
+        "nodes": [
+          "resourceOrigin",
+          "indexedMedia",
+          "ffmpegOverIp",
+          "ffmpegOverIpProducer"
+        ],
+        "outProcessors": [
+          "resourceOriginResponse",
+          "ffmpegOverIpResponse"
+        ]
+      }
+    }
+  ]
+}
