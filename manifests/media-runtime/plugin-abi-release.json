@@ -1,0 +1,19 @@
+{
+  "abi_id": "abi-3edad177caf9d1d5d2b6f929c370be135db61f6348e0beca6fe0f80799157755",
+  "abi_manifest_digest": "sha256:d1fbe3a5e6b04c5fe8de1879e1e4968040d10ef3277c70825862c4b3393fa8f8",
+  "lock_digest": "sha256:628e46f3f50cb0b006f3701df0e73884988bc8b5e73f9b4177ba5b60ffeeb027",
+  "packaging_revision": "8f3e7f3c539680a969cd37352f296583048bd0de",
+  "recipe_id": "recipe-5d6a5a801f646725d0e8ef286bfdf5c7c2998fd9fe6fa81b7285a48cfb12d1fe",
+  "runtime": {
+    "ai-plugin": "ghcr.io/killbus/rulego-server@sha256:24571ee52ecf3137f2bdfe7216a82656d53f7a680b52d7bf98b854bf4aab281e",
+    "all-plugin": "ghcr.io/killbus/rulego-server@sha256:14dc3f4147a245ad575ad97714fc566379e8d835b3272597de846a8b4394a41d",
+    "plugin": "ghcr.io/killbus/rulego-server@sha256:2d7b688ecf88b8309e77af75fec498fc06710c915a77aa57cacac1b54982ece1"
+  },
+  "runtime_aliases": {
+    "ai-plugin": "ghcr.io/killbus/rulego-server:v1.1.1-ai-plugin",
+    "all-plugin": "ghcr.io/killbus/rulego-server:v1.1.1-all-plugin",
+    "plugin": "ghcr.io/killbus/rulego-server:v1.1.1-plugin"
+  },
+  "sdk": "ghcr.io/killbus/rulego-plugin-sdk@sha256:2e39b5705b72acb002c8932f5e42e4669378edbf8126aacc2aa82c30147e0b37",
+  "superseded_hosts": []
+}
